@@ -51,6 +51,9 @@ namespace DigitalDustLibrary.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<string>("Bio")
+                        .HasColumnType("text");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -144,6 +147,9 @@ namespace DigitalDustLibrary.Api.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("FolderColor")
                         .HasColumnType("text");
 
                     b.Property<bool>("IsDeleted")
