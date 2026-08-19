@@ -311,6 +311,21 @@ namespace DigitalDustLibrary.Api.Migrations
                     b.ToTable("Posts");
                 });
 
+            modelBuilder.Entity("DigitalDustLibrary.Api.Models.PostTag", b =>
+                {
+                    b.Property<Guid>("PostId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("TagId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("PostId", "TagId");
+
+                    b.HasIndex("TagId");
+
+                    b.ToTable("PostTags");
+                });
+
             modelBuilder.Entity("DigitalDustLibrary.Api.Models.RefreshToken", b =>
                 {
                     b.Property<Guid>("Id")
@@ -402,6 +417,31 @@ namespace DigitalDustLibrary.Api.Migrations
                     b.ToTable("SiteSettings");
                 });
 
+            modelBuilder.Entity("DigitalDustLibrary.Api.Models.Tag", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Slug")
+                        .IsUnique();
+
+                    b.ToTable("Tags");
+                });
+
             modelBuilder.Entity("DigitalDustLibrary.Api.Models.ActivityLogEntry", b =>
                 {
                     b.HasOne("DigitalDustLibrary.Api.Models.ApplicationUser", "Actor")
@@ -470,6 +510,25 @@ namespace DigitalDustLibrary.Api.Migrations
                     b.Navigation("FeaturedImage");
                 });
 
+            modelBuilder.Entity("DigitalDustLibrary.Api.Models.PostTag", b =>
+                {
+                    b.HasOne("DigitalDustLibrary.Api.Models.Post", "Post")
+                        .WithMany("PostTags")
+                        .HasForeignKey("PostId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DigitalDustLibrary.Api.Models.Tag", "Tag")
+                        .WithMany()
+                        .HasForeignKey("TagId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Post");
+
+                    b.Navigation("Tag");
+                });
+
             modelBuilder.Entity("DigitalDustLibrary.Api.Models.RefreshToken", b =>
                 {
                     b.HasOne("DigitalDustLibrary.Api.Models.ApplicationUser", "User")
@@ -502,6 +561,8 @@ namespace DigitalDustLibrary.Api.Migrations
 
             modelBuilder.Entity("DigitalDustLibrary.Api.Models.Post", b =>
                 {
+                    b.Navigation("PostTags");
+
                     b.Navigation("ReviewNotes");
                 });
 #pragma warning restore 612, 618
